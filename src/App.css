@@ -1,38 +1,139 @@
-.App {
-  text-align: center;
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* BODY */
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#ffe4ef,#fff0f6,#ffd6e7);
+    color:#5b3b4d;
+    overflow-x:hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* PETALS */
+.petals{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.petal{
+    position:absolute;
+    top:-50px;
+    animation:fall linear infinite;
 }
 
-.App-link {
-  color: #61dafb;
+/* ANIMATION */
+@keyframes fall{
+    0%{ transform:translateY(-10vh) rotate(0deg); }
+    100%{ transform:translateY(110vh) rotate(360deg); }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* PROFILE */
+.profile-card{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(10px);
+    border:3px solid #ffc5da;
+    border-radius:35px;
+    padding:35px;
+    text-align:center;
+}
+
+.profile-card img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #ff9fc3;
+}
+
+/* NAME */
+.profile-card h1{
+    margin-top:18px;
+    font-family:'Pacifico', cursive;
+    font-size:45px;
+    color:#ff69a6;
+}
+
+/* TEXT */
+.typing{
+    margin-top:12px;
+    font-size:20px;
+    font-weight:600;
+    color:#ff82b2;
+}
+
+.location{
+    margin-top:10px;
+}
+
+/* SECTION */
+.section{
+    margin-top:30px;
+    background:rgba(255,255,255,0.55);
+    border:2px solid #ffd1e3;
+    border-radius:30px;
+    padding:30px;
+}
+
+.section h2{
+    color:#ff69a6;
+    margin-bottom:15px;
+}
+
+.section ul{
+    margin-left:20px;
+}
+
+/* BUTTON */
+.button{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 28px;
+    border-radius:999px;
+    background:linear-gradient(to right,#ff8fb1,#ffb6d1);
+    color:white;
+    text-decoration:none;
+}
+
+/* SCROLL */
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background:#ff9fc3;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
 }
